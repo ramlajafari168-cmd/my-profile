@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramla Jafari — Aspiring Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-primary: #0a0a0c;
+      --bg-surface: #0f0f14;
+      --bg-elevated: #111114;
+      --border-dim: #1e1e24;
+      --border-subtle: #2a2a30;
+      --border-accent: #5c5485;
+      --text-primary: #f0ece4;
+      --text-secondary: #c8c0d4;
+      --text-muted: #6e6a78;
+      --text-faint: #4a4755;
+      --accent-purple: #5c5485;
+      --accent-purple-light: #a09bcc;
+      --accent-green: #4caf50;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 3px; }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      border-left: 0.5px solid var(--border-dim);
+      border-right: 0.5px solid var(--border-dim);
+      min-height: 100vh;
+    }
+
+    /* ── Nav ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 2rem;
+      border-bottom: 0.5px solid var(--border-dim);
+      position: sticky;
+      top: 0;
+      background: rgba(10, 10, 12, 0.92);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent-purple-light); }
+
+    /* ── Hero ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 300px;
+      border-bottom: 0.5px solid var(--border-dim);
+    }
+
+    .hero-left {
+      padding: 3rem 2rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 0.5px solid var(--border-dim);
+      gap: 2rem;
+    }
+
+    .hero-right {
+      padding: 3rem 2rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .avatar-wrap { position: relative; width: 80px; height: 80px; }
+
+    .avatar-ring {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 0.5px solid #444;
+      background: linear-gradient(135deg, #1a1a22 0%, #2a2040 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--accent-purple-light);
+      letter-spacing: -1px;
+    }
+
+    .avatar-ring::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 0.5px solid var(--accent-purple);
+    }
+
+    .name-block h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      font-weight: 600;
+      letter-spacing: -1.5px;
+      color: var(--text-primary);
+      line-height: 1.05;
+      margin-bottom: 6px;
+    }
+
+    .title-role {
+      font-size: 11px;
+      color: var(--text-faint);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #12120e;
+      border: 0.5px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 11px;
+      color: #7baa7b;
+      width: fit-content;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 280px;
+    }
+
+    .social-row { display: flex; gap: 10px; }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 0.5px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 17px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+
+    .social-btn:hover {
+      border-color: var(--accent-purple);
+      color: var(--accent-purple-light);
+    }
+
+    /* ── Section ── */
+    .section { border-bottom: 0.5px solid var(--border-dim); }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 1.2rem 2rem;
+      border-bottom: 0.5px solid var(--border-dim);
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      white-space: nowrap;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 0.5px;
+      background: var(--border-dim);
+    }
+
+    /* ── About ── */
+    .about-content {
+      padding: 1.8rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .about-text { font-size: 13px; color: var(--text-muted); line-height: 1.8; }
+    .about-text p + p { margin-top: 0.8rem; }
+
+    .about-stats { display: flex; flex-direction: column; gap: 1rem; }
+
+    .stat-item { display: flex; align-items: baseline; gap: 10px; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .stat-desc { font-size: 11px; color: var(--text-faint); letter-spacing: 0.5px; }
+
+    /* ── Skills ── */
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+
+    .skill-cell {
+      padding: 1.4rem 2rem;
+      border-right: 0.5px solid var(--border-dim);
+    }
+
+    .skill-cell:last-child { border-right: none; }
+
+    .skill-name { font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; }
+
+    .skill-bar { height: 2px; background: var(--border-dim); border-radius: 2px; overflow: hidden; }
+
+    .skill-fill { height: 100%; background: var(--accent-purple); border-radius: 2px; }
+
+    .skill-level { font-size: 10px; color: var(--text-faint); margin-top: 6px; letter-spacing: 1px; }
+
+    /* ── Career Path ── */
+    .path-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .path-item {
+      padding: 1.6rem 2rem;
+      border-right: 0.5px solid var(--border-dim);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .path-item:last-child { border-right: none; }
+
+    .path-icon { font-size: 20px; color: var(--accent-purple); }
+
+    .path-stage {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-faint);
+    }
+
+    .path-title { font-size: 13px; color: var(--text-secondary); }
+
+    .path-desc { font-size: 11px; color: var(--text-faint); line-height: 1.6; }
+
+    .path-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+      width: fit-content;
+    }
+
+    .path-badge.active { color: #7baa7b; }
+    .path-badge.upcoming { color: var(--text-faint); }
+
+    /* ── Project ── */
+    .project-solo {
+      padding: 1.6rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+
+    .project-info { flex: 1; }
+
+    .project-num { font-size: 10px; color: var(--text-faint); letter-spacing: 1px; margin-bottom: 8px; }
+
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .project-desc { font-size: 12px; color: var(--text-faint); line-height: 1.7; margin-bottom: 12px; max-width: 480px; }
+
+    .project-stack { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    .stack-tag {
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border: 0.5px solid var(--border-subtle);
+      border-radius: 3px;
+      padding: 2px 8px;
+    }
+
+    .project-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border: 0.5px solid var(--border-subtle);
+      border-radius: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      background: var(--bg-elevated);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .project-link-btn:hover {
+      border-color: var(--accent-purple);
+      color: var(--accent-purple-light);
+    }
+
+    /* ── Contact ── */
+    .contact-strip { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+
+    .contact-item {
+      padding: 1.6rem 2rem;
+      border-right: 0.5px solid var(--border-dim);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .contact-item:last-child { border-right: none; }
+
+    .contact-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-faint);
+    }
+
+    .contact-value { font-size: 13px; color: var(--accent-purple-light); }
+    .contact-value a { color: inherit; text-decoration: none; }
+    .contact-value a:hover { text-decoration: underline; }
+
+    /* ── Footer ── */
+    footer {
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 0.5px solid var(--border-dim);
+    }
+
+    .footer-copy { font-size: 11px; color: var(--text-faint); }
+    .footer-built { font-size: 11px; color: var(--text-faint); }
+    .footer-built span { color: var(--accent-purple); }
+
+    /* ── Responsive ── */
+    @media (max-width: 680px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { border-right: none; border-bottom: 0.5px solid var(--border-dim); }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .skill-cell:nth-child(2n) { border-right: none; }
+      .path-grid { grid-template-columns: 1fr; }
+      .path-item { border-right: none; border-bottom: 0.5px solid var(--border-dim); }
+      .about-content { grid-template-columns: 1fr; }
+      .project-solo { flex-direction: column; }
+      .contact-strip { grid-template-columns: 1fr; }
+      .contact-item { border-right: none; border-bottom: 0.5px solid var(--border-dim); }
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ── Nav ── -->
+    <nav>
+      <span class="nav-logo">Ramla Jafari</span>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#path">Career</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- ── Hero ── -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="avatar-wrap">
+          <div class="avatar-ring">RJ</div>
+        </div>
+        <div class="name-block">
+          <h1>Ramla Jafari</h1>
+          <p class="title-role">Aspiring Web Developer</p>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="status-pill">
+          <span class="dot"></span>
+          Open to opportunities
+        </div>
+        <p class="tagline">Learning to build the web — one project at a time. Passionate about clean code and great design.</p>
+        <div class="social-row">
+          <!-- Replace href values with your actual profile URLs -->
+          <a class="social-btn" href="https://github.com/ramlajafari168-cmd" target="_blank" rel="noopener" title="GitHub">
+            <i class="ti ti-brand-github"></i>
+          </a>
+          <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener" title="LinkedIn">
+            <i class="ti ti-brand-linkedin"></i>
+          </a>
+          <a class="social-btn" href="https://twitter.com" target="_blank" rel="noopener" title="Twitter / X">
+            <i class="ti ti-brand-x"></i>
+          </a>
+          <a class="social-btn" href="https://instagram.com" target="_blank" rel="noopener" title="Instagram">
+            <i class="ti ti-brand-instagram"></i>
+          </a>
+          <a class="social-btn" href="mailto:ramlajafari@gmail.com" title="Email me">
+            <i class="ti ti-mail"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── About ── -->
+    <section class="section" id="about">
+      <div class="section-header">
+        <span class="section-label">About</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="about-content">
+        <div class="about-text">
+          <!-- Edit this text to describe yourself -->
+          <p>Hi! I'm Ramla, a self-taught web developer based in Nairobi. I started coding and haven't stopped since. I'm passionate about turning ideas into real, working websites.</p>
+          <p>I'm currently focused on mastering the fundamentals — HTML, CSS, and JavaScript — while exploring modern frameworks like React. My goal is to land my first developer role and grow into a full-stack engineer.</p>
+          <p>When I'm not coding, I enjoy UI design explorations, watching tech talks, and building small projects to sharpen my skills.</p>
+        </div>
+        <div class="about-stats">
+          <!-- Edit the numbers and descriptions below -->
+          <div class="stat-item">
+            <span class="stat-num">6</span>
+            <span class="stat-desc">months learning to code</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">1</span>
+            <span class="stat-desc">project completed</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">3</span>
+            <span class="stat-desc">courses finished</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">∞</span>
+            <span class="stat-desc">curiosity remaining</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Skills ── -->
+    <section class="section" id="skills">
+      <div class="section-header">
+        <span class="section-label">Skills</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="skills-grid">
+        <!-- Edit skill names and fill percentages (width: X%) below -->
+        <div class="skill-cell">
+          <div class="skill-name">HTML &amp; CSS</div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 80%"></div></div>
+          <div class="skill-level">Confident</div>
+        </div>
+        <div class="skill-cell">
+          <div class="skill-name">JavaScript</div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 55%"></div></div>
+          <div class="skill-level">Learning</div>
+        </div>
+        <div class="skill-cell">
+          <div class="skill-name">React</div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 30%"></div></div>
+          <div class="skill-level">Beginner</div>
+        </div>
+        <div class="skill-cell">
+          <div class="skill-name">Git &amp; GitHub</div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 60%"></div></div>
+          <div class="skill-level">Comfortable</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Career Path ── -->
+    <section class="section" id="path">
+      <div class="section-header">
+        <span class="section-label">Career Path — Web Developer</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="path-grid">
+        <div class="path-item">
+          <i class="ti ti-code path-icon"></i>
+          <span class="path-stage">Stage 1 · Now</span>
+          <div class="path-title">Frontend Foundations</div>
+          <div class="path-desc">Mastering HTML, CSS, and JavaScript. Building responsive layouts and interactive UI from scratch.</div>
+          <span class="path-badge active"><span class="dot" style="width:5px;height:5px;background:#4caf50;border-radius:50%;display:inline-block;"></span> In progress</span>
+        </div>
+        <div class="path-item">
+          <i class="ti ti-brand-react path-icon"></i>
+          <span class="path-stage">Stage 2 · Next</span>
+          <div class="path-title">Frameworks &amp; Tools</div>
+          <div class="path-desc">Learning React, working with APIs, version control workflows, and deploying real projects online.</div>
+          <span class="path-badge upcoming"><i class="ti ti-clock" style="font-size:12px;"></i> Upcoming</span>
+        </div>
+        <div class="path-item">
+          <i class="ti ti-server path-icon"></i>
+          <span class="path-stage">Stage 3 · Goal</span>
+          <div class="path-title">Full-Stack Developer</div>
+          <div class="path-desc">Node.js, databases, and REST APIs — building complete web applications end-to-end and landing a dev role.</div>
+          <span class="path-badge upcoming"><i class="ti ti-flag" style="font-size:12px;"></i> The goal</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Project ── -->
+    <section class="section" id="projects">
+      <div class="section-header">
+        <span class="section-label">Project</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="project-solo">
+        <div class="project-info">
+          <div class="project-num">01</div>
+          <div class="project-title">Personal Portfolio</div>
+          <div class="project-desc">This very page. Built from scratch with pure HTML, CSS, and a touch of JavaScript. Focused on responsive layout, clean structure, and dark aesthetics. My first complete web project.</div>
+          <div class="project-stack">
+            <span class="stack-tag">HTML</span>
+            <span class="stack-tag">CSS</span>
+            <span class="stack-tag">JavaScript</span>
+          </div>
+        </div>
+        <!-- Replace href with your live project URL or GitHub repo -->
+        <a class="project-link-btn" href="#" target="_blank" rel="noopener">
+          <i class="ti ti-arrow-up-right"></i> View project
+        </a>
+      </div>
+    </section>
+
+    <!-- ── Contact ── -->
+    <section class="section" id="contact">
+      <div class="section-header">
+        <span class="section-label">Contact</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="contact-strip">
+        <!-- Edit contact details below -->
+        <div class="contact-item">
+          <span class="contact-label">Email</span>
+          <span class="contact-value"><a href="mailto:ramlajafari168@gmail.com">ramlajafari168@gmail.com</a></span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Location</span>
+          <span class="contact-value">Nairobi, Kenya</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value"><a href="https://github.com" target="_blank" rel="noopener">github.com/ramlajafari</a></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Footer ── -->
+    <footer>
+      <span class="footer-copy">© 2026 Ramla Jafari</span>
+      <span class="footer-built">Built with <span>HTML · CSS · JS</span></span>
+    </footer>
+
+  </div>
+
+</body>
+</html>
